@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tahir — Marketing Analyst | GA4 · Power BI · SQL · Automation</title>
+<meta name="description" content="Tohirul Islam (Tahir) — Marketing Analyst in Gurugram, India. Full-funnel analytics + automation for D2C brands: GA4, Power BI, SQL, n8n. Campaign, funnel, and conversion analysis with dashboards that run themselves.">
+<style>
+  :root{
+    --bg:#0B1220; --surface:#131D33; --surface-2:#182540; --border:#26365C;
+    --text:#E8EEF9; --muted:#9DAECF; --accent:#6C9BFF; --accent-strong:#3D7BFF; --green:#4ADE80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .container{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:600;letter-spacing:.5px;color:var(--text);text-decoration:none}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* Hero */
+  .hero{padding:96px 0 64px;background:radial-gradient(900px 400px at 70% -10%,rgba(60,123,255,.16),transparent 60%)}
+  .badge{display:inline-block;font-size:13px;color:var(--accent);border:1px solid var(--border);background:var(--surface);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+  .hero h1{font-size:clamp(40px,6vw,64px);line-height:1.1;letter-spacing:-1px;margin-bottom:12px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .tagline{font-size:clamp(18px,2.6vw,24px);color:var(--muted);max-width:680px;margin-bottom:24px}
+  .tagline strong{color:var(--text);font-weight:600}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+  .btn{display:inline-block;padding:12px 24px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;transition:transform .15s,background .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent-strong);color:#fff}
+  .btn-primary:hover{background:#2f6df2}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);background:transparent}
+  .btn-ghost:hover{background:var(--surface)}
+  .hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+  .hero-chips span{font-size:13px;color:var(--muted);border:1px solid var(--border);padding:5px 12px;border-radius:8px;background:var(--surface)}
+
+  /* Stats band */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0 0 72px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .stat b{display:block;font-size:26px;color:var(--accent);letter-spacing:-.5px;margin-bottom:4px}
+  .stat span{font-size:13.5px;color:var(--muted)}
+
+  /* Sections */
+  section{padding:72px 0}
+  .sec-head{margin-bottom:36px}
+  .sec-head .kicker{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.5px}
+  .sec-head p{color:var(--muted);max-width:640px;margin-top:10px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+  .tri{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .tri b{display:block;margin-bottom:6px;color:var(--accent)}
+  .tri p{font-size:14.5px;color:var(--muted)}
+
+  /* Case studies */
+  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .case{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px}
+  .case.flagship{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .case .flag{font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}
+  .case h3{font-size:19px;letter-spacing:-.3px}
+  .case .meta{font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:12px}
+  .case .row{font-size:14.5px}
+  .case .row b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:3px}
+  .case .row p{color:var(--muted)}
+
+  /* Skills */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .group h3{font-size:15px;margin-bottom:12px;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:13px;background:var(--surface-2);border:1px solid var(--border);padding:4px 11px;border-radius:999px;color:var(--text)}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .c-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+  .c-card .label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px}
+  .c-card a{color:var(--text);text-decoration:none;font-size:15.5px;font-weight:500}
+  .c-card a:hover{color:var(--accent)}
+
+  footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#">Tahir<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#case-studies">Case studies</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">Marketing Analyst · Campaign &amp; Growth Analytics · Gurugram, India</span>
+    <h1>Tohirul Islam <em>(Tahir)</em></h1>
+    <p class="tagline">I turn marketing data into <strong>automated revenue</strong> for D2C brands — GA4, Power BI, SQL, and n8n. I run the campaign, read the data, and automate the repeat.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#case-studies">See the proof</a>
+      <a class="btn btn-ghost" href="#contact">Contact me</a>
+    </div>
+    <div class="hero-chips">
+      <span>GA4</span><span>Power BI · DAX · RLS</span><span>SQL</span><span>Python</span><span>Tableau</span><span>n8n · LLMs</span><span>UTM &amp; Attribution</span><span>A/B Testing</span>
+    </div>
+  </div>
+</header>
+
+<section class="stats container">
+  <div class="stat"><b>₹10L+</b><span>B2B sales driven per month, data-led (Fare Labs)</span></div>
+  <div class="stat"><b>120</b><span>products in a D2C catalog powered by an AI marketing engine</span></div>
+  <div class="stat"><b>27</b><span>node n8n pipeline — from ingestion to executive email, automated</span></div>
+  <div class="stat"><b>10+</b><span>dashboards published to Power BI Service and Tableau Public</span></div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">About</div>
+      <h2>A rare hybrid: marketer, analyst, and builder</h2>
+      <p>Most analysts can report on the past. Most marketers can't read the data. I do both — and then I automate the repeat. My core belief: a dashboard is only valuable if it changes a decision.</p>
+    </div>
+    <div class="about-grid">
+      <div class="tri"><b>Run the campaign</b><p>Data-led B2B lead generation, multi-channel content (Reels, YouTube, blog, email, WhatsApp), and structured CRM follow-ups driving ~₹10 lakh/month in sales.</p></div>
+      <div class="tri"><b>Read the data</b><p>GA4, UTM strategy, attribution, funnel and conversion analysis — delivered in executive-ready Power BI dashboards (DAX, RLS, star schema).</p></div>
+      <div class="tri"><b>Automate the repeat</b><p>n8n and LLM pipelines that ingest, clean, refresh, and email reports with zero manual work — reporting that runs itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="case-studies">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Case studies</div>
+      <h2>Proof, not promises</h2>
+      <p>Three flagship builds that show the full stack — marketing, analytics, automation.</p>
+    </div>
+    <div class="cases">
+      <article class="case flagship">
+        <span class="flag">Flagship · Full stack</span>
+        <h3>Miduty — AI Digital Marketing Engine</h3>
+        <div class="meta">Flask · Gemini LLM · Google Trends · free tiers</div>
+        <div class="row"><b>Problem</b><p>A 120-product D2C catalog needed continuous, SEO-driven content with a near-zero budget.</p></div>
+        <div class="row"><b>Method</b><p>Built an engine producing content across Reels, YouTube, blog, and email, guided by Google Trends signals and LLM generation.</p></div>
+        <div class="row"><b>Impact</b><p>Content, SEO, and retention funnels connected into one system — marketing that scales without adding headcount.</p></div>
+      </article>
+      <article class="case">
+        <span class="flag">Automation</span>
+        <h3>End-to-End Power BI Automation Pipeline</h3>
+        <div class="meta">n8n · PostgreSQL · Power BI · 27 nodes</div>
+        <div class="row"><b>Problem</b><p>Executive reporting required hours of manual data handling every cycle.</p></div>
+        <div class="row"><b>Method</b><p>A 27-node n8n workflow automating ingestion → data cleaning → PostgreSQL → Power BI refresh → executive email delivery.</p></div>
+        <div class="row"><b>Impact</b><p>Real-time reporting with zero manual steps — the dashboard runs itself.</p></div>
+      </article>
+      <article class="case">
+        <span class="flag">Machine learning</span>
+        <h3>Customer Churn Prediction</h3>
+        <div class="meta">Python · SQL · scikit-learn</div>
+        <div class="row"><b>Problem</b><p>Customer churn was invisible until it hit revenue.</p></div>
+        <div class="row"><b>Method</b><p>EDA, SQL cohort analysis, then Logistic Regression and Random Forest models on behavioral data.</p></div>
+        <div class="row"><b>Impact</b><p>At-risk customers identified early, giving retention teams a clear target list.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Skills</div>
+      <h2>The toolkit</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="group"><h3>Marketing analytics</h3><div class="chips"><span>GA4</span><span>UTM strategy</span><span>Attribution modeling</span><span>Funnel &amp; conversion analysis</span><span>A/B testing</span><span>ROI &amp; CAC</span><span>Customer journey mapping</span><span>Executive reporting</span></div></div>
+      <div class="group"><h3>Data &amp; BI</h3><div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query M</span><span>Star schema</span><span>Dynamic RLS</span><span>SQL</span><span>Python · Pandas · NumPy</span><span>Tableau</span><span>Excel</span><span>Cohort analysis</span></div></div>
+      <div class="group"><h3>Automation &amp; AI</h3><div class="chips"><span>n8n workflows</span><span>Flask</span><span>LLM integration</span><span>Gemini · Claude</span><span>Groq/Llama</span><span>Browser automation</span><span>Puppeteer</span><span>Scheduled data pipelines</span></div></div>
+      <div class="group"><h3>Strategy &amp; growth</h3><div class="chips"><span>ICP &amp; buyer personas</span><span>Positioning &amp; messaging</span><span>Content pillars</span><span>Funnel &amp; retention strategy</span><span>D2C growth</span><span>B2B lead generation</span><span>Zoho CRM</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Contact</div>
+      <h2>Let's measure what marketing ships</h2>
+      <p>Open to marketing analytics roles, freelance dashboard and case-study builds, and D2C analytics consulting.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-card"><div class="label">Email</div><a href="mailto:itahir9810@gmail.com">itahir9810@gmail.com</a></div>
+      <div class="c-card"><div class="label">Phone</div><a href="tel:+919650977824">+91 96509 77824</a></div>
+      <div class="c-card"><div class="label">LinkedIn</div><a href="https://www.linkedin.com/in/REPLACE_ME" target="_blank" rel="noopener">linkedin.com/in/REPLACE_ME</a></div>
+      <div class="c-card"><div class="label">GitHub</div><a href="https://github.com/REPLACE_ME" target="_blank" rel="noopener">github.com/REPLACE_ME</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Tahir · Marketing Analytics + Automation · Gurugram, India</div>
+</footer>
+
+</body>
+</html>
