@@ -62,7 +62,8 @@
   .tri p{font-size:14.5px;color:var(--muted)}
 
   /* Case studies */
-  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  @media(max-width:700px){.cases{grid-template-columns:1fr}}
   .case{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px}
   .case.flagship{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
   .case .flag{font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}
