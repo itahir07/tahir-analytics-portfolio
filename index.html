@@ -62,7 +62,8 @@
   .tri p{font-size:14.5px;color:var(--muted)}
 
   /* Case studies */
-  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  @media(max-width:700px){.cases{grid-template-columns:1fr}}
   .case{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px}
   .case.flagship{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
   .case .flag{font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}
@@ -71,6 +72,9 @@
   .case .row{font-size:14.5px}
   .case .row b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:3px}
   .case .row p{color:var(--muted)}
+  .case .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .case .links a{font-size:13.5px;color:var(--accent);text-decoration:none}
+  .case .links a:hover{text-decoration:underline}
 
   /* Skills */
   .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -120,7 +124,6 @@
 
 <section class="stats container">
   <div class="stat"><b>₹10L+</b><span>B2B sales driven per month, data-led (Fare Labs)</span></div>
-  <div class="stat"><b>18</b><span>signal close predictor in ARIA, an AI sales CRM</span></div>
   <div class="stat"><b>27</b><span>node n8n pipeline — from ingestion to executive email, automated</span></div>
   <div class="stat"><b>10+</b><span>dashboards published to Power BI Service and Tableau Public</span></div>
 </section>
@@ -145,16 +148,31 @@
     <div class="sec-head">
       <div class="kicker">Case studies</div>
       <h2>Proof, not promises</h2>
-      <p>Three flagship builds that show the full stack — marketing, analytics, automation.</p>
+      <p>Two 2026 Power BI flagship dashboards, plus the marketing, analytics, and automation builds behind them.</p>
     </div>
     <div class="cases">
       <article class="case flagship">
-        <span class="flag">Flagship · Full stack</span>
-        <h3>ARIA — AI Sales CRM</h3>
-        <div class="meta">React · DISC profiling · Python</div>
-        <div class="row"><b>Problem</b><p>B2B leads were scored by gut feel — good prospects went cold while weak ones ate the pipeline.</p></div>
-        <div class="row"><b>Method</b><p>Built ARIA, an AI sales CRM in React with DISC profiling, an 18-signal close predictor, and a 54-objection matrix to prioritize and convert leads.</p></div>
-        <div class="row"><b>Impact</b><p>Leads ranked by likelihood to close — the team works the right list, and follow-ups never slip.</p></div>
+        <span class="flag">Flagship · Power BI · 2026</span>
+        <h3>Supply Chain Analytics Power BI Dashboard</h3>
+        <div class="meta">Power BI · DAX · Power Query · SQL</div>
+        <div class="row"><b>Problem</b><p>Supply chain performance needed one view across executive KPIs, supplier reliability, inventory and forecasting, and sales and logistics.</p></div>
+        <div class="row"><b>Method</b><p>Built a 4-page Power BI dashboard — Executive View, Supplier Performance, Inventory &amp; Forecasting, and Sales &amp; Logistics — with Power Query, DAX measures, and SQL KPI validation.</p></div>
+        <div class="row"><b>Impact</b><p>The report tracks Supplier OTIF %, Average Lead Time, PO Fill Rate %, Stockout Rate %, Forecast MAPE %, Inventory Turnover, Order Fill Rate %, Late Orders, and Freight Cost per Unit.</p></div>
+        <div class="links">
+          <a href="https://github.com/itahir07/supply-chain-analytics-dashboard" target="_blank" rel="noopener">View on GitHub</a>
+          <a href="https://github.com/itahir07/supply-chain-analytics-dashboard/raw/main/reports/Supply_Chain_project.pbix" target="_blank" rel="noopener">Download .pbix</a>
+        </div>
+      </article>
+      <article class="case flagship">
+        <span class="flag">Flagship · Power BI · 2026</span>
+        <h3>Cohort Analysis Power BI Dashboard</h3>
+        <div class="meta">Power BI · DAX · Power Query</div>
+        <div class="row"><b>Problem</b><p>Customer retention and revenue needed to be read by cohort, segment, and channel, with lifetime value and churn visible over time.</p></div>
+        <div class="row"><b>Method</b><p>Built a 4-page customer cohort retention and revenue dashboard — Executive Overview, Cohort Retention Matrix, Segment &amp; Channel Analysis, and Revenue, LTV &amp; Churn — with Power Query and 16 DAX measures.</p></div>
+        <div class="row"><b>Impact</b><p>The report tracks Month 1/3/6/12 Retention %, Month 1 Churn %, ARPU, Customer LTV, and Repeat Customer Rate %.</p></div>
+        <div class="links">
+          <a href="https://github.com/itahir07/cohort-analysis-dashboard" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
       </article>
       <article class="case">
         <span class="flag">Automation</span>
@@ -202,7 +220,7 @@
       <div class="c-card"><div class="label">Email</div><a href="mailto:itahir9810@gmail.com">itahir9810@gmail.com</a></div>
       <div class="c-card"><div class="label">Phone</div><a href="tel:+919650977824">+91 96509 77824</a></div>
       <div class="c-card"><div class="label">LinkedIn</div><a href="https://www.linkedin.com/in/REPLACE_ME" target="_blank" rel="noopener">linkedin.com/in/REPLACE_ME</a></div>
-      <div class="c-card"><div class="label">GitHub</div><a href="https://github.com/REPLACE_ME" target="_blank" rel="noopener">github.com/REPLACE_ME</a></div>
+      <div class="c-card"><div class="label">GitHub</div><a href="https://github.com/itahir07" target="_blank" rel="noopener">github.com/itahir07</a></div>
     </div>
   </div>
 </section>
